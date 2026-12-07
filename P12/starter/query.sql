@@ -1,12 +1,8 @@
--- Jalankan dengan: psql -d krs_NIM -f query.sql
--- Isi NIM, nama, A, dan B saat diminta.
-\prompt 'NIM (9 digit): ' nim
-\prompt 'Nama lengkap: ' nama
-\prompt 'Nilai A (digit terakhir, 0 menjadi 5): ' a_input
-\prompt 'Nilai B (digit kedua dari belakang, 0 menjadi 3): ' b_input
-
-SELECT CASE WHEN :'a_input'::int = 0 THEN 5 ELSE :'a_input'::int END AS a,
-       CASE WHEN :'b_input'::int = 0 THEN 3 ELSE :'b_input'::int END AS b \gset
+-- Jalankan dengan: psql -d krs_124140127 -f query.sql
+\set nim '124140127'
+\set nama 'Alfino Putra Ruslim'
+\set a 7
+\set b 2
 
 -- Tambahkan mahasiswa sendiri, atau perbarui nama jika NIM sudah ada.
 INSERT INTO mahasiswa (nim, nama)

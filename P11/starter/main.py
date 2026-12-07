@@ -10,7 +10,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-A = 4
+A = 7
 
 DATA: list[dict] = [
     {"kode": "IF25-22014", "nama": "Pengembangan Aplikasi Web", "sks": 3},
