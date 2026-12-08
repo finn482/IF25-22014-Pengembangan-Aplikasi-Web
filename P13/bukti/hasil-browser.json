@@ -1,0 +1,10 @@
+[
+  "API pendek: HTTP 422",
+  "API injection: HTTP 200",
+  "Swagger /docs -> Try it out, teks pendek -> 422 string_too_short",
+  "Ringkas -> memuat dan tombol nonaktif; Batal -> dibatalkan, tombol kembali aktif",
+  "Hasil -> label AI tampil; Poin 1 dan kategori berhasil diedit (bukan disimpan)",
+  "Mobile 390px -> tidak overflow; Tab/Enter -> submit dan Batal bekerja",
+  "FastAPI dimatikan saat menunggu -> pesan galat muncul, input tetap ada, loading selesai",
+  "Browser pageerror: tidak ada; network error pada uji server mati memang diharapkan"
+]

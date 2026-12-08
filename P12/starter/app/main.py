@@ -7,8 +7,10 @@ from sqlalchemy.orm import Session, joinedload
 
 from .database import get_db
 from .models import Item, Kategori, Matkul
+from .ringkas import router as ringkas_router
 
 app = FastAPI(title="API KRS dengan PostgreSQL")
+app.include_router(ringkas_router)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:3000"],

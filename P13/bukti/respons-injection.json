@@ -1,0 +1,11 @@
+{
+  "mode": "tiruan",
+  "status": 200,
+  "body": {
+    "poin": [
+      "Contoh keluaran mode tiruan, bukan ringkasan dari teks masukan.",
+      "Gunakan mode layanan AI untuk merangkum deskripsi mata kuliah yang sebenarnya."
+    ],
+    "kategori": "Lainnya"
+  }
+}

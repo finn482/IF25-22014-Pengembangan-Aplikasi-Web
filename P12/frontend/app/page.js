@@ -108,6 +108,7 @@ export default function Beranda() {
   return (
     <main>
       <h1>Mata kuliah</h1>
+      <p><a href="/ringkas">Ringkas deskripsi mata kuliah dengan AI</a></p>
       <form onSubmit={simpan}>
         <h2>{editId ? "Ubah mata kuliah" : "Tambah mata kuliah"}</h2>
         <label htmlFor="kode">Kode</label>
