@@ -1,0 +1,9 @@
+.kartu {
+  border: 1px solid var(--utama);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+.kartu:hover { background: #faf9ff; }
+.kartu h2 { margin: 0 0 8px; }
+.kartu p { margin: 4px 0 12px; }

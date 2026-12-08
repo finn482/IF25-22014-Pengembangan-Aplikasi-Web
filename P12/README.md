@@ -1,22 +1,72 @@
-# Hands-on Pertemuan 12: Basis Data PostgreSQL
+# P12: PostgreSQL dan FastAPI
 
-Membuat basis data KRS di PostgreSQL, menulis query SQL dengan JOIN dan GROUP BY, lalu mengganti list Python di API P11 dengan SQLAlchemy dan migrasi Alembic.
+## Menjalankan backend
 
-| Tingkat | Waktu | Yang dilatih | Sub-CPMK |
-|---|---|---|---|
-| Tingkat 1, Dasar | 10 menit | SELECT, WHERE, ORDER BY, INSERT, UPDATE di psql | 12.1 |
-| Tingkat 2, Menengah | 15 menit | JOIN tiga tabel, GROUP BY, HAVING | 12.1 |
-| Tingkat 3, Tantangan | 10 menit | FastAPI dengan SQLAlchemy menggantikan list Python | 12.2 |
-| Pengayaan | sisa | migrasi dengan Alembic | 12.2 |
+Di `starter`, buat `.env` dari `.env.example` dan atur `DATABASE_URL` ke database PostgreSQL lokal. Jangan commit `.env` atau `.env.txt`.
 
-Soal ada di `Lembar Hands-on P12.pdf`. Setelah setiap tingkat, tukar laptop dengan teman sebelah untuk saling memeriksa sebelum lanjut. Berkas awal ada di `starter/`; salin foldernya, lalu kerjakan bagian bertanda `TODO`. Angka $A$ adalah digit terakhir NIM (kalau 0, pakai 5) dan $B$ digit kedua dari belakang (kalau 0, pakai 3).
+```sh
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
 
-## Persiapan
+Ada dua cara menyiapkan skema:
 
-Buat basis data `krs_NIM` dan pengguna sendiri. Jalankan `psql -d krs_NIM -f schema.sql` lalu `-f seed.sql` dari folder `starter/`. Jalankan `psql -d krs_NIM -f query.sql` untuk query interaktif. Salin `.env.example` menjadi `.env` dan isi `DATABASE_URL`; jangan commit `.env`. Pasang pustaka dengan `pip install -r requirements.txt`.
+1. Untuk database tugas KRS yang sudah memakai `schema.sql` dan `seed.sql`, jalankan keduanya satu kali, lalu tandai dua migrasi matkul yang sudah tercakup dan jalankan migrasi studi kasus:
 
-Jalankan API dari folder `starter/` dengan `fastapi dev app/main.py`. Alembic memakai `alembic upgrade head`. Migrasi pertama membuat tabel `matkul`, migrasi kedua menambahkan `deskripsi`. Jika tabel sudah dibuat oleh `schema.sql`, tandai migrasi pertama dengan `alembic stamp 0001_create_matkul`, lalu jalankan `alembic upgrade head`.
+   ```sh
+   psql -d krs_124140127 -f schema.sql
+   psql -d krs_124140127 -f seed.sql
+   alembic stamp 0002_add_deskripsi
+   alembic upgrade head
+   ```
 
-`coba.py` menampilkan mata kuliah 3 SKS terurut nama. Untuk menjalankan, gunakan `python coba.py` dari folder `starter/`.
+2. Untuk database kosong yang hanya dipakai API, jalankan `alembic upgrade head`. Ini membuat tabel API `matkul`, `kategori`, dan `item`; tabel KRS latihan (`mahasiswa` dan `krs`) hanya dibuat oleh `schema.sql`.
 
-Solusi rujukan (`solusi/`) dan kunci (`kunci/`) dipegang pengajar dan tidak ikut di repo.
+Jika tabel KRS sudah pernah dibuat, jangan jalankan ulang `schema.sql` atau `seed.sql`. Pada database yang sudah di-stamp sampai 0002, cukup jalankan `alembic upgrade head`.
+
+Jalankan API dari folder `starter`:
+
+```sh
+uvicorn app.main:app --reload
+```
+
+Buka `http://localhost:8000/docs` untuk mencoba endpoint. `GET` dan `POST /matkul` mengerjakan latihan SQLAlchemy, sedangkan `/kategori` dan `/items` dipakai studi kasus CRUD pada bagian 4. Migrasi menambahkan kategori `Wajib` dan `Pilihan`, lalu menyalin data di `matkul` ke katalog `item` dengan kategori `Wajib`.
+
+## Menjalankan frontend
+
+Di folder `frontend`:
+
+```sh
+npm install
+npm run dev
+```
+
+Halaman mengambil kategori dan item lewat API, lalu mengirim tambah, ubah, dan hapus ke backend. Pastikan FastAPI aktif lebih dulu. Untuk alamat selain default, atur `NEXT_PUBLIC_API_URL` sebelum menjalankan Next.js.
+
+## Skema studi kasus
+
+- `kategori`: `id` sebagai primary key, `nama` wajib dan unik, `deskripsi` opsional.
+- `item`: `id` primary key, `kode` unik, `nama` wajib, `sks` 1 sampai 6, `deskripsi` opsional, dan `kategori_id` wajib sebagai foreign key. `ON DELETE RESTRICT` mencegah kategori dihapus ketika masih dipakai.
+
+```mermaid
+erDiagram
+    KATEGORI ||--o{ ITEM : mengelompokkan
+    KATEGORI {
+        int id PK
+        string nama UK
+        text deskripsi
+    }
+    ITEM {
+        int id PK
+        string kode UK
+        text nama
+        int sks
+        text deskripsi
+        int kategori_id FK
+    }
+```
+
+## Query dan jawaban
+
+Semua query latihan Bagian 1 ada di `starter/query.sql`. Berkas tersebut memakai perintah khusus `psql` (`\set`, `\prompt`, `\gset`), sehingga jalankan dengan `psql -d krs_124140127 -f query.sql`, bukan ditempel sekaligus ke Query Tool pgAdmin. Sesuaikan NIM/nama di awal bila menyalin untuk mahasiswa lain.

@@ -1,0 +1,13 @@
+:root { --utama: hsl(252, 60%, 40%); }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; padding: 24px; font-family: sans-serif; line-height: 1.6; }
+button, input, select, textarea { font: inherit; }
+button, select { cursor: pointer; }
+button { padding: 6px 14px; border-radius: 6px; border: 1px solid var(--utama); background: white; }
+button:hover:not(:disabled) { background: #f2efff; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+input, select, textarea { display: block; width: 100%; max-width: 480px; padding: 7px; margin: 4px 0 12px; }
+label { display: block; }
+[role="alert"] { color: #8C1515; }
+[role="status"] { color: #245b2a; }
+:focus-visible { outline: 3px solid #8b78e6; outline-offset: 2px; }

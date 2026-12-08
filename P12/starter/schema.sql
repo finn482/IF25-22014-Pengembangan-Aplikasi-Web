@@ -7,7 +7,8 @@ CREATE TABLE matkul (
   id SERIAL PRIMARY KEY,
   kode VARCHAR(12) UNIQUE NOT NULL,
   nama TEXT NOT NULL,
-  sks INT NOT NULL CHECK (sks BETWEEN 1 AND 6)
+  sks INT NOT NULL CHECK (sks BETWEEN 1 AND 6),
+  deskripsi TEXT
 );
 CREATE TABLE krs (
   mahasiswa_id INT REFERENCES mahasiswa(id) ON DELETE CASCADE,
